@@ -25,7 +25,7 @@ pipeline {
             steps {
                 bat '''
                     call "%VENV_DIR%\\Scripts\\activate.bat"
-                    robot -d "%RESULTS_DIR%" tests/
+                    python -m robot -d "%RESULTS_DIR%" tests/
                 '''
             }
         }
