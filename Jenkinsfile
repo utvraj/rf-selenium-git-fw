@@ -4,7 +4,7 @@ pipeline {
     environment {
         VENV_DIR = "venv"
         RESULTS_DIR = "results"
-        PYTHON_EXE = "C:\\Users\\Raju\\AppData\\Local\\Programs\\Python\\Python311\\python.exe"
+      	PYTHON_EXE = 'C:\\Users\\Raju\\AppData\\Local\\Programs\\Python\\Python311\\python.exe'
     }
 
     stages {
