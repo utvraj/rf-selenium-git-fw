@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.11.3 on win32)" generated="2026-12-10T07:32:33.979269" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="C:\Raj Py Prac\rf-selenium-fw\tests">
+<suite id="s1-s1" name="Form Tests" source="C:\Raj Py Prac\rf-selenium-fw\tests\form_tests.robot">
+<kw name="Open Practice Site" owner="common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-10T07:32:34.380544" level="WARN">executable_path is being deprecated. Please use service to configure the driver's executable_path as per documentation.</msg>
+<msg time="2026-12-10T07:32:34.380544" level="INFO">Opening browser 'chrome' to base url 'https://testautomationpractice.blogspot.com/'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=binary_location="${CHROME_BINARY}"</arg>
+<arg>executable_path=${DRIVER_PATH}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-10T07:32:34.379540" elapsed="4.912755"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-10T07:32:39.292295" elapsed="0.048091"/>
+</kw>
+<status status="PASS" start="2026-12-10T07:32:34.378510" elapsed="4.961876"/>
+</kw>
+<test id="s1-s1-t1" name="Verify Basic Form Entry" line="8">
+<kw name="Fill User Details" owner="form_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-10T07:32:39.343392" level="INFO">Typing text 'Alex Doe' into text field 'id:name'.</msg>
+<arg>${NAME_INPUT}</arg>
+<arg>${name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-10T07:32:39.342388" elapsed="0.121820"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-10T07:32:39.465205" level="INFO">Typing text 'alex@example.com' into text field 'id:email'.</msg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-10T07:32:39.465205" elapsed="0.164586"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-10T07:32:39.629791" level="INFO">Typing text '9876543210' into text field 'id:phone'.</msg>
+<arg>${PHONE_INPUT}</arg>
+<arg>${phone}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-10T07:32:39.629791" elapsed="0.081221"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-10T07:32:39.711012" level="INFO">Typing text '123 Automation St' into text field 'id:textarea'.</msg>
+<arg>${ADDRESS_INPUT}</arg>
+<arg>${address}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-10T07:32:39.711012" elapsed="0.088558"/>
+</kw>
+<arg>Alex Doe</arg>
+<arg>alex@example.com</arg>
+<arg>9876543210</arg>
+<arg>123 Automation St</arg>
+<status status="PASS" start="2026-12-10T07:32:39.341386" elapsed="0.458184"/>
+</kw>
+<kw name="Select User Country" owner="form_keywords">
+<kw name="Select From List By Label" owner="SeleniumLibrary">
+<msg time="2026-12-10T07:32:39.800976" level="INFO">Selecting options from selection list 'id:country' by label India.</msg>
+<arg>${COUNTRY_DROPDOWN}</arg>
+<arg>${country}</arg>
+<doc>Selects options from selection list ``locator`` by ``labels``.</doc>
+<status status="PASS" start="2026-12-10T07:32:39.799570" elapsed="0.080857"/>
+</kw>
+<arg>India</arg>
+<status status="PASS" start="2026-12-10T07:32:39.799570" elapsed="0.080857"/>
+</kw>
+<kw name="Select Day Checkbox" owner="form_keywords">
+<kw name="Convert To Lower Case" owner="String">
+<msg time="2026-12-10T07:32:39.882190" level="INFO">${day_lower} = monday</msg>
+<var>${day_lower}</var>
+<arg>${day}</arg>
+<doc>Converts string to lower case.</doc>
+<status status="PASS" start="2026-12-10T07:32:39.881684" elapsed="0.000506"/>
+</kw>
+<kw name="Select Checkbox" owner="SeleniumLibrary">
+<msg time="2026-12-10T07:32:39.882190" level="INFO">Selecting checkbox 'id:monday'.</msg>
+<arg>id:${day_lower}</arg>
+<doc>Selects the checkbox identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-10T07:32:39.882190" elapsed="0.092144"/>
+</kw>
+<arg>Monday</arg>
+<status status="PASS" start="2026-12-10T07:32:39.880427" elapsed="0.093907"/>
+</kw>
+<kw name="Textfield Value Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-10T07:32:40.016049" level="INFO">Content of text field 'id:name' is 'Alex Doe'.</msg>
+<arg>${NAME_INPUT}</arg>
+<arg>Alex Doe</arg>
+<doc>Verifies text field ``locator`` has exactly text ``expected``.</doc>
+<status status="PASS" start="2026-12-10T07:32:39.974334" elapsed="0.041715"/>
+</kw>
+<kw name="Checkbox Should Be Selected" owner="SeleniumLibrary">
+<msg time="2026-12-10T07:32:40.017059" level="INFO">Verifying checkbox 'id:monday' is selected.</msg>
+<arg>id:monday</arg>
+<doc>Verifies checkbox ``locator`` is selected/checked.</doc>
+<status status="PASS" start="2026-12-10T07:32:40.017059" elapsed="0.048483"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-10T07:33:40.067737" level="INFO">Slept 1 minute.</msg>
+<arg>60</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-12-10T07:32:40.066541" elapsed="60.001712"/>
+</kw>
+<tag>form</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-12-10T07:32:39.340386" elapsed="60.728884"/>
+</test>
+<kw name="Close Practice Site" owner="common" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-10T07:33:40.073285" elapsed="2.088005"/>
+</kw>
+<status status="PASS" start="2026-12-10T07:33:40.072340" elapsed="2.090078"/>
+</kw>
+<status status="PASS" start="2026-12-10T07:32:34.021307" elapsed="68.141111"/>
+</suite>
+<status status="PASS" start="2026-12-10T07:32:33.981269" elapsed="68.185171"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">form</stat>
+<stat pass="1" fail="0" skip="0">smoke</stat>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="1" fail="0" skip="0">Tests</stat>
+<stat name="Form Tests" id="s1-s1" pass="1" fail="0" skip="0">Tests.Form Tests</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2026-12-10T07:32:34.380544" level="WARN">executable_path is being deprecated. Please use service to configure the driver's executable_path as per documentation.</msg>
+</errors>
+</robot>

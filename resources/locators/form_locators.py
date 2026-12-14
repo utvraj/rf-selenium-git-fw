@@ -1,0 +1,6 @@
+NAME_INPUT = "id:name"
+EMAIL_INPUT = "id:email"
+PHONE_INPUT = "id:phone"
+ADDRESS_INPUT = "id:textarea"
+COUNTRY_DROPDOWN = "id:country"
+SINGLE_FILE_INPUT = "id:singleFileInput"
