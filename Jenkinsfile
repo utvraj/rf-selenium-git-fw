@@ -4,18 +4,18 @@ pipeline {
     environment {
         VENV_DIR = "venv"
         RESULTS_DIR = "results"
-	PYTHON_EXE = 'C:\\Users\\Raju\\AppData\\Local\\Programs\\Python\\Python311\\python.exe'
+      	PYTHON_EXE = 'C:\\Users\\Raju\\AppData\\Local\\Programs\\Python\\Python311\\python.exe'
     }
 
     stages {
         stage('Setup Environment') {
             steps {
                 bat '''
-                    if not exist %VENV_DIR% (
-                        python -m venv %VENV_DIR%
+                    if not exist "%VENV_DIR%" (
+                        "%PYTHON_EXE%" -m venv "%VENV_DIR%"
                     )
-                    call %VENV_DIR%\\Scripts\\activate.bat
-                    pip install --upgrade pip
+                    call "%VENV_DIR%\\Scripts\\activate.bat"
+                    python -m pip install --upgrade pip
                     if exist requirements.txt pip install -r requirements.txt
                 '''
             }
@@ -24,8 +24,8 @@ pipeline {
         stage('Run Robot Tests') {
             steps {
                 bat '''
-                    call %VENV_DIR%\\Scripts\\activate.bat
-                    robot -d %RESULTS_DIR% tests/
+                    call "%VENV_DIR%\\Scripts\\activate.bat"
+                    robot -d "%RESULTS_DIR%" tests/
                 '''
             }
         }
